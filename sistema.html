@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sistema — Oral Care</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/app.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-row">
+        <div class="logo-circle">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M16 8C10 8 7 13 7 18C7 22 8.5 25 9.5 28C10.5 31 11 36 12.5 40C13.5 43 15 44 16.5 42C18 40 18 35 20 35C22 35 22 40 23.5 42C25 44 26.5 43 27.5 40C29 36 29.5 31 30.5 28C31.5 25 33 22 33 18C33 13 30 8 24 8C21.5 8 19 9 16 8Z" fill="#4DB8C8" fill-opacity=".25" stroke="#2A7FA3" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M16 8C19 9.5 22 9.5 24 8" stroke="#2A7FA3" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="logo-text">Oral<span>Care</span></div>
+      </div>
+      <div class="logo-sub">Clínica Odontológica</div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-label">Menu</div>
+      <button class="nav-item active" data-page="pacientes" onclick="navigate('pacientes')">👥 Pacientes</button>
+      <button class="nav-item" data-page="prontuarios" onclick="navigate('prontuarios')">📄 Prontuários</button>
+      <button class="nav-item" data-page="agendamentos" onclick="navigate('agendamentos')">📅 Agendamentos</button>
+      <button class="nav-item" data-page="dentistas" onclick="navigate('dentistas')">🦷 Dentistas</button>
+      <div class="nav-label">Configurações</div>
+      <button class="nav-item" data-page="especialidades" onclick="navigate('especialidades')">⭐ Especialidades</button>
+      <button class="nav-item" data-page="procedimentos" onclick="navigate('procedimentos')">📋 Procedimentos</button>
+      <button class="nav-item" data-page="usuarios" onclick="navigate('usuarios')">🔐 Usuários</button>
+      <button class="nav-item" data-page="relatorios" onclick="navigate('relatorios')">📊 Relatórios</button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="user-info">
+        <div class="user-avatar" id="user-avatar">A</div>
+        <div>
+          <div class="user-name" id="user-name">Carregando...</div>
+          <div class="user-role" id="user-role">—</div>
+        </div>
+      </div>
+      <button class="btn-sair" onclick="logout()">Sair</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <div class="topbar-title" id="topbar-title">Pacientes</div>
+        <div class="topbar-sub" id="topbar-sub">Cadastro e manutenção de pacientes</div>
+      </div>
+    </div>
+    <div class="page-body" id="content"></div>
+  </main>
+
+  <div class="modal-overlay" id="modal" onclick="if(event.target === this) closeModal()">
+    <form class="modal" id="modal-form">
+      <h2 id="modal-title">Modal</h2>
+      <div id="modal-body"></div>
+    </form>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="assets/app.js"></script>
+</body>
+</html>
